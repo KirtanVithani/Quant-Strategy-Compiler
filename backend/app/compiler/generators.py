@@ -1,9 +1,4 @@
-"""Generate human-readable artefacts from a strategy AST:
 
-* plain-English description
-* mathematical notation with beginner explanations
-* readable Python (pandas) pseudocode
-"""
 from __future__ import annotations
 
 from app.engine.indicators import FIELD_INFO, REGISTRY, normalize_params, operand_key, operand_label

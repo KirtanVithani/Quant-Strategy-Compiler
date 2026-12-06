@@ -1,16 +1,4 @@
-"""Helpers for walking and validating the strategy AST.
 
-AST shape (JSON)::
-
-    logic   {"id", "type": "logic", "op": "and"|"or", "children": [node, ...]}
-    not     {"id", "type": "not", "child": node}
-    compare {"id", "type": "compare", "op": ">"|"<"|">="|"<="|"=="|"!=", "left": operand, "right": operand}
-    cross   {"id", "type": "cross", "direction": "above"|"below", "left": operand, "right": operand}
-
-    operand: {"kind": "indicator", "name": "sma", "params": {...}, "offset": 0}
-           | {"kind": "field", "field": "close", "offset": 0}
-           | {"kind": "number", "value": 0.02, "display": "2%", "percent": true}
-"""
 from __future__ import annotations
 
 from typing import Iterator
@@ -26,7 +14,7 @@ def walk(node: dict | None) -> Iterator[dict]:
     yield node
     if node["type"] == "logic":
         for c in node["children"]:
-            yield from walk(c)
+            yield from walk(c) 
     elif node["type"] == "not":
         yield from walk(node["child"])
 

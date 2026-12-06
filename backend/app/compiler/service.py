@@ -1,5 +1,3 @@
-"""Public compiler API: text → structured strategy + generated artefacts."""
-from __future__ import annotations
 
 import copy
 

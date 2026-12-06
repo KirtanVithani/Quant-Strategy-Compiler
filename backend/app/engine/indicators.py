@@ -1,9 +1,3 @@
-"""Technical indicator registry and reference implementations.
-
-Every indicator is implemented with NumPy/Pandas and returns a ``pd.Series``
-aligned to the input frame. Bars that do not have enough history are ``NaN``
-so the evaluator can report them as *insufficient data* rather than guessing.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

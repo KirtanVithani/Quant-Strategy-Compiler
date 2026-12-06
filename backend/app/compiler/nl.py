@@ -1,19 +1,4 @@
-"""Natural-language front end.
 
-Pipeline for every rule section (entry / exit):
-
-1. **Sectioning** – split the description into entry and exit parts using
-   trigger words ("enter", "buy", "exit", "sell", ...).
-2. **Operand recognition** – regex rules turn phrases such as
-   "20-period moving average" into operand placeholders (``@0``) holding a
-   structured operand, and record assumptions / clarification questions.
-3. **Operator rewriting** – phrases like "crosses above", "is below",
-   "at least", "between X and Y" become canonical operator tokens.
-4. **Token repair** – fill in implicit subjects ("RSI above 30 and below 70"),
-   implicit conjunctions and drop filler words (reporting unknown ones).
-5. **Lark parse** – the canonical string is parsed by ``grammar.lark`` into an
-   AST, which is then checked semantically (units, percentages, ...).
-"""
 from __future__ import annotations
 
 import copy

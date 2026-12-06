@@ -1,7 +1,3 @@
-"""Bar-by-bar strategy evaluation with three-valued (Kleene) logic.
-
-Each node produces a float array: 1.0 = true, 0.0 = false, NaN = insufficient data.
-"""
 from __future__ import annotations
 
 import math
