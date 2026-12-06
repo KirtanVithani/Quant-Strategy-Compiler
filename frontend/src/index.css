@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink-950: #06080d;
+  --color-ink-900: #0a0d14;
+  --color-ink-850: #0d111a;
+  --color-ink-800: #111622;
+  --color-ink-750: #151b29;
+  --color-ink-700: #1b2232;
+  --color-ink-600: #252e42;
+  --color-ink-500: #36415a;
+  --color-ink-400: #5b6781;
+  --color-ink-300: #8892a8;
+  --color-ink-200: #b6bdcc;
+  --color-ink-100: #dde2eb;
+  --color-ink-50: #f2f4f8;
+
+  --color-mint-300: #7ff0cd;
+  --color-mint-400: #38e1b0;
+  --color-mint-500: #1fc495;
+  --color-mint-600: #149c76;
+
+  --color-iris-300: #b0b9ff;
+  --color-iris-400: #8e9bff;
+  --color-iris-500: #6f7dff;
+  --color-iris-600: #5462e6;
+
+  --color-amber-q: #f5b94a;
+  --color-rose-q: #f2707a;
+  --color-sky-q: #5cc8ff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ink-900 text-ink-100 font-sans antialiased;
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-mint-400) 35%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-ink-700/80 bg-ink-850/80 shadow-[0_1px_0_0_rgba(255,255,255,0.03)_inset,0_8px_24px_-12px_rgba(0,0,0,0.6)];
+  }
+  .card-header {
+    @apply flex flex-wrap items-center justify-between gap-3 border-b border-ink-700/70 px-5 py-3.5;
+  }
+  .card-title {
+    @apply text-sm font-semibold tracking-tight text-ink-50;
+  }
+  .label {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-ink-400;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-600 bg-ink-900 px-3 py-2 text-sm text-ink-50 placeholder:text-ink-400 outline-none transition focus:border-mint-500/70 focus:ring-2 focus:ring-mint-400/20;
+  }
+  .kbd {
+    @apply rounded border border-ink-600 bg-ink-800 px-1.5 py-0.5 font-mono text-[10px] text-ink-300;
+  }
+  .mono {
+    @apply font-mono;
+  }
+  .grid-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.045) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+/* React Flow dark tweaks */
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: #36415a;
+  --xy-edge-stroke-selected: #38e1b0;
+  --xy-controls-button-background-color: #111622;
+  --xy-controls-button-background-color-hover: #1b2232;
+  --xy-controls-button-color: #b6bdcc;
+  --xy-controls-button-border-color: #252e42;
+  --xy-minimap-background-color: #0a0d14;
+  --xy-attribution-background-color: transparent;
+}
+.react-flow__attribution {
+  opacity: 0.45;
+  font-size: 9px;
+}
+.react-flow__attribution a {
+  color: #5b6781;
+}
+.react-flow__controls {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #252e42;
+}
+
+/* Recharts */
+.recharts-tooltip-cursor {
+  fill: rgba(255, 255, 255, 0.04);
+}
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-mint-400);
+}

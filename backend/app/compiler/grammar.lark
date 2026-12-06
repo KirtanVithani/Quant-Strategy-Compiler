@@ -1,0 +1,33 @@
+// Canonical strategy-condition language.
+//
+// The natural-language front end rewrites plain English into this small DSL.
+// Operands are pre-resolved by the front end and referenced as @0, @1, ...
+// Precedence (tightest first): NOT, AND, OR.  Parentheses override.
+//
+//   @0 crosses_above @1 and @2 < 2%
+//   ( @0 > 30 and @0 < 70 ) or not @3 >= @4
+
+?start: or_expr
+
+?or_expr: and_expr (_OR and_expr)*      -> or_
+?and_expr: not_expr (_AND not_expr)*    -> and_
+?not_expr: _NOT not_expr                -> not_
+         | atom
+?atom: condition
+     | "(" or_expr ")"
+
+condition: operand OPERATOR operand
+
+operand: OPREF          -> ref
+       | NUMBER PCT?    -> number
+
+OPERATOR: "crosses_above" | "crosses_below" | ">=" | "<=" | "!=" | "==" | ">" | "<"
+OPREF: /@\d+/
+PCT: "%"
+NUMBER: /-?\d+(\.\d+)?/
+_AND: "and"
+_OR: "or"
+_NOT: "not"
+
+%import common.WS
+%ignore WS

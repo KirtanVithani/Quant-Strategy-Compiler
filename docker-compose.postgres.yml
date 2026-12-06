@@ -1,0 +1,25 @@
+# Optional: run with PostgreSQL instead of SQLite
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: qsc
+      POSTGRES_PASSWORD: qsc
+      POSTGRES_DB: qsc
+    volumes:
+      - qsc-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qsc"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    environment:
+      DATABASE_URL: postgresql+psycopg://qsc:qsc@db:5432/qsc
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  qsc-pg:
